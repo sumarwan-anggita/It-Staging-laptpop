@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portfolio & Jasa IT Staging Laptop Profesional</title>
+    <style>
+        /* Reset & Base Styles */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: #0f172a; /* Slate 900 - Dark Modern Theme */
+            color: #f8fafc;
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* Container */
+        .container {
+            width: 85%;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        /* Navbar */
+        header {
+            background-color: #1e293b;
+            padding: 20px 0;
+            border-bottom: 2px solid #334155;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .nav-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 24px;
+            font-weight: bold;
+            color: #38bdf8; /* Light Blue Accent */
+        }
+
+        .logo span {
+            color: #f8fafc;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+        }
+
+        nav ul li {
+            margin-left: 25px;
+        }
+
+        nav ul li a {
+            color: #cbd5e1;
+            text-decoration: none;
+            transition: color 0.3s;
+            font-size: 16px;
+        }
+
+        nav ul li a:hover {
+            color: #38bdf8;
+        }
+
+        /* Hero Section with Typewriting Effect */
+        .hero {
+            padding: 100px 0;
+            text-align: center;
+            background: radial-gradient(circle at top, #1e293b 0%, #0f172a 100%);
+        }
+
+        .badge {
+            background-color: #1e293b;
+            border: 1px solid #38bdf8;
+            color: #38bdf8;
+            padding: 6px 16px;
+            border-radius: 20px;
+            font-size: 14px;
+            display: inline-block;
+            margin-bottom: 20px;
+            font-weight: 600;
+        }
+
+        .hero h1 {
+            font-size: 42px;
+            margin-bottom: 20px;
+            color: #ffffff;
+        }
+
+        /* CSS Typewriting Animation */
+        .typing-wrapper {
+            display: inline-block;
+        }
+
+        .typing-text {
+            display: inline-block;
+            border-right: 3px solid #38bdf8;
+            white-space: nowrap;
+            overflow: hidden;
+            width: 100%;
+            animation: typing 4s steps(40, end) infinite, blink 0.75s step-end infinite;
+            color: #38bdf8;
+            font-family: 'Courier New', Courier, monospace;
+            font-weight: bold;
+        }
+
+        @keyframes typing {
+            0% { width: 0; }
+            50% { width: 100%; }
+            85% { width: 100%; }
+            100% { width: 0; }
+        }
+
+        @keyframes blink {
+            from, to { border-color: transparent }
+            50% { border-color: #38bdf8 }
+        }
+
+        .hero p {
+            font-size: 18px;
+            color: #94a3b8;
+            max-width: 700px;
+            margin: 20px auto 30px auto;
+        }
+
+        .btn {
+            background-color: #38bdf8;
+            color: #0f172a;
+            padding: 12px 30px;
+            border-radius: 6px;
+            text-decoration: none;
+            font-weight: bold;
+            transition: background-color 0.3s, transform 0.2s;
+            display: inline-block;
+        }
+
+        .btn:hover {
+            background-color: #0ea5e9;
+            transform: translateY(-2px);
+        }
+
+        /* Services Section */
+        .services {
+            padding: 80px 0;
+            background-color: #0f172a;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+
+        .section-title h2 {
+            font-size: 32px;
+            color: #ffffff;
+            margin-bottom: 10px;
+        }
+
+        .section-title p {
+            color: #94a3b8;
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .service-card {
+            background-color: #1e293b;
+            border: 1px solid #334155;
+            padding: 40px 30px;
+            border-radius: 8px;
+            transition: transform 0.3s, border-color 0.3s;
+        }
+
+        .service-card:hover {
+            transform: translateY(-5px);
+            border-color: #38bdf8;
+        }
+
+        .icon {
+            font-size: 40px;
+            margin-bottom: 20px;
+            display: inline-block;
+        }
+
+        .service-card h3 {
+            font-size: 22px;
+            color: #f8fafc;
+            margin-bottom: 15px;
+        }
+
+        .service-card p {
+            color: #94a3b8;
+            font-size: 15px;
+        }
+
+        /* Specs Table / Detail Section */
+        .details {
+            padding: 80px 0;
+            background-color: #111827;
+        }
+
+        .workflow-box {
+            background-color: #1e293b;
+            border-radius: 8px;
+            padding: 40px;
+            border-left: 5px solid #38bdf8;
+        }
+
+        .workflow-box h3 {
+            font-size: 24px;
+            margin-bottom: 20px;
+        }
+
+        .workflow-box ul {
+            list-style-type: none;
+        }
+
+        .workflow-box ul li {
+            margin-bottom: 15px;
+            position: relative;
+            padding-left: 25px;
+        }
+
+        .workflow-box ul li::before {
+            content: "✓";
+            position: absolute;
+            left: 0;
+            color: #38bdf8;
+            font-weight: bold;
+        }
+
+        /* Footer */
+        footer {
+            background-color: #0f172a;
+            padding: 40px 0;
+            border-top: 1px solid #334155;
+            text-align: center;
+            color: #64748b;
+            font-size: 14px;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .nav-container {
+                flex-direction: column;
+                gap: 15px;
+            }
+            nav ul li {
+                margin: 0 10px;
+            }
+            .hero h1 {
+                font-size: 32px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header Navbar -->
+    <header>
+        <div class="container nav-container">
+            <div class="logo">IT.<span>Staging</span></div>
+            <nav>
+                <ul>
+                    <li><a href="#home">Beranda</a></li>
+                    <li><a href="#layanan">Layanan</a></li>
+                    <li><a href="#alur">Alur Kerja</a></li>
+                    <li><a href="#kontak">Kontak</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+        <div class="container">
+            <span class="badge">IT Staging & Deployment Specialist</span>
+            <h1>Laptop Anda Lemot? Saya Siap Melakukan<br>
+                <div class="typing-wrapper">
+                    <span class="typing-text">Upgrade, Install & Repair.</span>
+                </div>
+            </h1>
+            <p>Mengubah laptop standar atau bermasalah menjadi perangkat andal dengan performa maksimal untuk kebutuhan kerja, bisnis, maupun operasional perusahaan.</p>
+            <a href="https://wa.me/your-number-here" target="_blank" class="btn">Konsultasi Sekarang</a>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section id="layanan" class="services">
+        <div class="container">
+            <div class="section-title">
+                <h2>Layanan Profesional</h2>
+                <p>Solusi end-to-end untuk seluruh kebutuhan aset laptop Anda.</p>
+            </div>
+            
+            <div class="services-grid">
+                <!-- Card 1 -->
+                <div class="service-card">
+                    <div class="icon">🚀</div>
+                    <h3>Hardware Upgrade</h3>
+                    <p>Bikin laptop lama jadi ngebut luar biasa. Melayani peningkatan kapasitas RAM, penggantian HDD ke SSD berkecepatan tinggi, hingga penggantian komponen kritis seperti baterai, keyboard, dan layar.</p>
+                </div>
+
+                <!-- Card 2 -->
+                <div class="service-card">
+                    <div class="icon">💿</div>
+                    <h3>OS & Software Staging</h3>
+                    <p>Instalasi bersih (Clean Install) Sistem Operasi Windows atau Linux. Pengaturan konfigurasi, pembaruan driver terbaru, serta instalasi perangkat lunak standar kantor (Office, Browser, Utility) secara satuan maupun massal (bulk deployment).</p>
+                </div>
+
+                <!-- Card 3 -->
+                <div class="service-card">
+                    <div class="icon">🔧</div>
+                    <h3>Troubleshooting & Repair</h3>
+                    <p>Diagnosis cepat dan akurat untuk laptop yang sering crash, blue screen, lemot parah, terserang virus, hingga perbaikan kerusakan hardware minor maupun mayor agar kembali berfungsi normal.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Workflow Section -->
+    <section id="alur" class="details">
+        <div class="container">
+            <div class="workflow-box">
+                <h3>Standar Operasional & Jaminan Kualitas (QC)</h3>
+                <p style="color: #94a3b8; margin-bottom: 20px;">Setiap unit laptop yang saya tangani wajib melewati proses Quality Control ketat sebelum diserahkan kembali kepada pengguna:</p>
+                <ul>
+                    <li><strong>Pemeriksaan Fisik & Diagnosis Awal:</strong> Mengecek kondisi awal hardware sebelum dilakukan tindakan pembongkaran.</li>
+                    <li><strong>Eksekusi Presisi:</strong> Melakukan penggantian komponen atau instalasi sistem sesuai SOP yang aman (anti-statis & tools standar profesional).</li>
+                    <li><strong>Stress Testing & Benchmarking:</strong> Menguji kestabilan OS, kecepatan SSD, kapasitas RAM, serta suhu laptop setelah di-upgrade agar tidak overheat.</li>
+                    <li><strong>Ready to Deploy:</strong> Laptop dibersihkan secara fisik dan siap langsung digunakan untuk bekerja tanpa kendala.</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer id="kontak">
+        <div class="container">
+            <p>&copy; 2026 IT Staging & Portfolio. Dibuat khusus untuk performa laptop terbaik.</p>
+        </div>
+    </footer>
+
+</body>
+</html>
